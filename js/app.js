@@ -2,24 +2,31 @@ const initialTeams = [
   // Clube, J, V, E, D, SG, Pts, GP, GC — classificação de referência após a 31ª rodada.
   ['Flamengo',31,20,7,4,36,67,61,25],['Palmeiras',31,19,9,3,32,66,54,22],['Athletico-PR',31,15,8,8,12,53,49,37],['Cruzeiro',31,15,6,10,4,51,50,46],['Fluminense',31,14,9,8,10,51,49,39],['Atlético-MG',31,14,8,9,7,50,42,35],['Bahia',31,13,10,8,5,49,44,39],['Santos',31,12,9,10,2,45,48,46],['São Paulo',31,12,6,13,1,42,36,35],['Bragantino',31,11,8,12,3,41,39,36],['Botafogo',31,10,9,12,-4,39,44,48],['Coritiba',31,10,9,12,-11,39,38,49],['Vitória',31,10,7,14,-11,37,34,45],['Mirassol',31,9,9,13,-8,36,36,44],['Vasco',30,9,8,13,-7,35,36,43],['Corinthians',31,8,9,14,-7,33,32,39],['Internacional',31,7,11,13,-7,32,33,40],['Grêmio',31,7,10,14,-10,31,34,44],['Remo',31,5,11,15,-15,26,34,49],['Chapecoense',30,3,9,18,-32,18,30,62],
 ];
+// initialTeams already includes every played result through round 31.
+const baseStandingsRound = 31;
 // Restore fixture-compatible club names when text was decoded twice; numeric base data is untouched.
 const normalizeClubName = name => name.replace(/\u00c3\u0192\u00c2/g, '\u00c3');
 initialTeams.forEach(team => { team[0] = normalizeClubName(team[0]); });
 
 const fixtures = globalThis.BRASILEIRAO_FIXTURES_2026;
 const fixturesByRound = Object.fromEntries(Array.from({length:38}, (_, i) => [String(i + 1), fixtures.filter(f => f.round === i + 1)]));
+// Round 21 fixture 210 was postponed and is not part of the round-31 standings snapshot.
+const fixturesMissingFromBase = new Set(['210']);
+const officialResultsIncludedInBase = new Set(fixtures
+  .filter(fixture => fixture.round <= baseStandingsRound && fixture.officialResult && !fixturesMissingFromBase.has(fixture.id))
+  .map(fixture => fixture.id));
 let teams = initialTeams.map(team => team.slice());
 let scores = {};
-const currentSeasonRound = 32;
+const currentSeasonRound = 36;
 let currentRound = currentSeasonRound;
 const $ = id => document.getElementById(id);
 const teamNames = initialTeams.map(team => team[0]);
 const resolveLeagueClub = name => teamNames.find(team => normalizeClubName(team) === name) || name;
 const sortClubsAlphabetically = clubs => clubs.sort((a,b) => a.localeCompare(b,'pt-BR'));
-const copaDoBrasilContenders = sortClubsAlphabetically([resolveLeagueClub('Atl\u00e9tico-MG'),resolveLeagueClub('Gr\u00eamio'),'Palmeiras','Vasco']);
+const copaDoBrasilContenders = sortClubsAlphabetically([resolveLeagueClub('Gr\u00eamio'),'Palmeiras']);
 const cupContenders = {
-  lib:sortClubsAlphabetically(['Flamengo','Fluminense','Palmeiras','Estudiantes']),
-  sula:sortClubsAlphabetically([resolveLeagueClub('Atl\u00e9tico-MG'),'Vasco','Boca Juniors','Montevideo City Torque']),
+  lib:sortClubsAlphabetically(['Palmeiras','Estudiantes']),
+  sula:sortClubsAlphabetically([resolveLeagueClub('Atl\u00e9tico-MG'),'Boca Juniors']),
   cdb:copaDoBrasilContenders,
   vice:copaDoBrasilContenders,
 };
@@ -171,8 +178,11 @@ function getRows() {
   const rows = teams.map(t => ({name:t[0],j:t[1],v:t[2],e:t[3],d:t[4],pts:t[6],gp:t[7]??0,gc:t[8]??0,sg:(t[7]??0)-(t[8]??0)}));
   const map = Object.fromEntries(rows.map(row => [row.name, row]));
   Object.keys(fixturesByRound).forEach(round => fixturesByRound[round].forEach(g => {
-    const score = scores[g.id];
-    if (g.officialResult || !score || score[0] === '' || score[1] === '' || score[0] == null || score[1] == null) return;
+    const officialNotInBase = g.officialResult && !officialResultsIncludedInBase.has(g.id);
+    const score = officialNotInBase
+      ? [g.officialResult.homeGoals, g.officialResult.awayGoals]
+      : g.officialResult ? null : scores[g.id];
+    if (!score || score[0] === '' || score[1] === '' || score[0] == null || score[1] == null) return;
     const homeGoals = Number(score[0]), awayGoals = Number(score[1]);
     if (!Number.isInteger(homeGoals) || !Number.isInteger(awayGoals) || homeGoals < 0 || awayGoals < 0 || homeGoals > 30 || awayGoals > 30) return;
     const home = map[normalizeClubName(g.home)], away = map[normalizeClubName(g.away)];
@@ -291,7 +301,7 @@ $('roundProgress').addEventListener('click', event => {
 $('cdb').addEventListener('change',()=>{syncCopaFinalistOptions();renderTable()});
 $('vice').addEventListener('change',()=>{syncCopaFinalistOptions();renderTable()});
 $('clearScores').addEventListener('click',()=>{scores={};renderFixtures();renderTable()});
-$('reset').addEventListener('click',()=>{scores={};['lib','sula','cdb','vice'].forEach(id=>$(id).value='');syncCopaFinalistOptions();renderFixtures();renderTable()});
+$('reset').addEventListener('click',()=>{['lib','sula','cdb','vice'].forEach(id=>$(id).value='');syncCopaFinalistOptions();renderTable()});
 $('toggleStandings').addEventListener('click',()=>{
   const content=$('standingsContent'),button=$('toggleStandings');
   const card=$('standingsCard');

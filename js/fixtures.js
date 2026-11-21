@@ -2304,8 +2304,12 @@ globalThis.BRASILEIRAO_FIXTURES_2026 = [
     "round": 21,
     "home": "Chapecoense",
     "away": "Vasco",
-    "date": null,
-    "officialResult": null
+    "date": "2026-11-14",
+    "time": "20:30",
+    "officialResult": {
+      "homeGoals": 0,
+      "awayGoals": 2
+    }
   },
   {
     "id": "211",
@@ -3414,7 +3418,7 @@ globalThis.BRASILEIRAO_FIXTURES_2026 = [
     "away": "Atlético-MG",
     "date": "2026-10-26",
     "time": "20:00",
-    "officialResult": null
+    "officialResult": { "homeGoals": 3, "awayGoals": 2 }
   },
   {
     "id": "312",
@@ -3423,7 +3427,7 @@ globalThis.BRASILEIRAO_FIXTURES_2026 = [
     "away": "Corinthians",
     "date": "2026-10-24",
     "time": "18:30",
-    "officialResult": null
+    "officialResult": { "homeGoals": 3, "awayGoals": 2 }
   },
   {
     "id": "313",
@@ -3432,7 +3436,7 @@ globalThis.BRASILEIRAO_FIXTURES_2026 = [
     "away": "Bahia",
     "date": "2026-10-24",
     "time": "21:00",
-    "officialResult": null
+    "officialResult": { "homeGoals": 1, "awayGoals": 1 }
   },
   {
     "id": "314",
@@ -3441,7 +3445,7 @@ globalThis.BRASILEIRAO_FIXTURES_2026 = [
     "away": "Bragantino",
     "date": "2026-10-24",
     "time": "18:30",
-    "officialResult": null
+    "officialResult": { "homeGoals": 2, "awayGoals": 0 }
   },
   {
     "id": "315",
@@ -3450,7 +3454,7 @@ globalThis.BRASILEIRAO_FIXTURES_2026 = [
     "away": "São Paulo",
     "date": "2026-10-24",
     "time": "16:30",
-    "officialResult": null
+    "officialResult": { "homeGoals": 1, "awayGoals": 1 }
   },
   {
     "id": "316",
@@ -3459,7 +3463,7 @@ globalThis.BRASILEIRAO_FIXTURES_2026 = [
     "away": "Remo",
     "date": "2026-10-23",
     "time": "20:00",
-    "officialResult": null
+    "officialResult": { "homeGoals": 1, "awayGoals": 0 }
   },
   {
     "id": "317",
@@ -3468,7 +3472,7 @@ globalThis.BRASILEIRAO_FIXTURES_2026 = [
     "away": "Botafogo",
     "date": "2026-10-24",
     "time": "16:30",
-    "officialResult": null
+    "officialResult": { "homeGoals": 3, "awayGoals": 0 }
   },
   {
     "id": "318",
@@ -3477,7 +3481,7 @@ globalThis.BRASILEIRAO_FIXTURES_2026 = [
     "away": "Grêmio",
     "date": "2026-10-26",
     "time": "19:30",
-    "officialResult": null
+    "officialResult": { "homeGoals": 0, "awayGoals": 1 }
   },
   {
     "id": "319",
@@ -3486,7 +3490,7 @@ globalThis.BRASILEIRAO_FIXTURES_2026 = [
     "away": "Athletico-PR",
     "date": "2026-10-24",
     "time": "16:30",
-    "officialResult": null
+    "officialResult": { "homeGoals": 1, "awayGoals": 1 }
   },
   {
     "id": "320",
@@ -3495,7 +3499,7 @@ globalThis.BRASILEIRAO_FIXTURES_2026 = [
     "away": "Fluminense",
     "date": "2026-10-24",
     "time": "19:30",
-    "officialResult": null
+    "officialResult": { "homeGoals": 2, "awayGoals": 1 }
   },
   {
     "id": "321",
@@ -3504,7 +3508,7 @@ globalThis.BRASILEIRAO_FIXTURES_2026 = [
     "away": "Internacional",
     "date": "2026-10-28",
     "time": "19:30",
-    "officialResult": null
+    "officialResult": { "homeGoals": 2, "awayGoals": 1 }
   },
   {
     "id": "322",
@@ -3513,7 +3517,7 @@ globalThis.BRASILEIRAO_FIXTURES_2026 = [
     "away": "Flamengo",
     "date": "2026-10-29",
     "time": "20:00",
-    "officialResult": null
+    "officialResult": { "homeGoals": 1, "awayGoals": 4 }
   },
   {
     "id": "323",
@@ -3522,7 +3526,7 @@ globalThis.BRASILEIRAO_FIXTURES_2026 = [
     "away": "Palmeiras",
     "date": "2026-10-28",
     "time": "19:30",
-    "officialResult": null
+    "officialResult": { "homeGoals": 0, "awayGoals": 0 }
   },
   {
     "id": "324",
@@ -3531,7 +3535,7 @@ globalThis.BRASILEIRAO_FIXTURES_2026 = [
     "away": "Mirassol",
     "date": "2026-10-30",
     "time": "20:00",
-    "officialResult": null
+    "officialResult": { "homeGoals": 2, "awayGoals": 0 }
   },
   {
     "id": "325",
@@ -3540,7 +3544,7 @@ globalThis.BRASILEIRAO_FIXTURES_2026 = [
     "away": "Chapecoense",
     "date": "2026-10-28",
     "time": "19:30",
-    "officialResult": null
+    "officialResult": { "homeGoals": 3, "awayGoals": 0 }
   },
   {
     "id": "326",
@@ -3549,7 +3553,7 @@ globalThis.BRASILEIRAO_FIXTURES_2026 = [
     "away": "Cruzeiro",
     "date": "2026-10-29",
     "time": "19:30",
-    "officialResult": null
+    "officialResult": { "homeGoals": 0, "awayGoals": 1 }
   },
   {
     "id": "327",
@@ -3558,7 +3562,7 @@ globalThis.BRASILEIRAO_FIXTURES_2026 = [
     "away": "Athletico-PR",
     "date": "2026-10-29",
     "time": "21:30",
-    "officialResult": null
+    "officialResult": { "homeGoals": 2, "awayGoals": 0 }
   },
   {
     "id": "328",
@@ -3567,7 +3571,7 @@ globalThis.BRASILEIRAO_FIXTURES_2026 = [
     "away": "Vitória",
     "date": "2026-10-29",
     "time": "19:30",
-    "officialResult": null
+    "officialResult": { "homeGoals": 2, "awayGoals": 0 }
   },
   {
     "id": "329",
@@ -3576,7 +3580,7 @@ globalThis.BRASILEIRAO_FIXTURES_2026 = [
     "away": "São Paulo",
     "date": "2026-10-28",
     "time": "21:30",
-    "officialResult": null
+    "officialResult": { "homeGoals": 3, "awayGoals": 2 }
   },
   {
     "id": "330",
@@ -3585,7 +3589,7 @@ globalThis.BRASILEIRAO_FIXTURES_2026 = [
     "away": "Botafogo",
     "date": "2026-10-28",
     "time": "21:30",
-    "officialResult": null
+    "officialResult": { "homeGoals": 2, "awayGoals": 1 }
   },
   {
     "id": "331",
@@ -3594,7 +3598,7 @@ globalThis.BRASILEIRAO_FIXTURES_2026 = [
     "away": "Grêmio",
     "date": "2026-11-04",
     "time": "19:30",
-    "officialResult": null
+    "officialResult": { "homeGoals": 3, "awayGoals": 1 }
   },
   {
     "id": "332",
@@ -3603,7 +3607,7 @@ globalThis.BRASILEIRAO_FIXTURES_2026 = [
     "away": "Atlético-MG",
     "date": "2026-11-04",
     "time": "21:30",
-    "officialResult": null
+    "officialResult": { "homeGoals": 1, "awayGoals": 0 }
   },
   {
     "id": "333",
@@ -3612,7 +3616,7 @@ globalThis.BRASILEIRAO_FIXTURES_2026 = [
     "away": "Corinthians",
     "date": "2026-11-04",
     "time": "21:30",
-    "officialResult": null
+    "officialResult": { "homeGoals": 0, "awayGoals": 0 }
   },
   {
     "id": "334",
@@ -3621,7 +3625,7 @@ globalThis.BRASILEIRAO_FIXTURES_2026 = [
     "away": "Remo",
     "date": "2026-11-05",
     "time": "19:30",
-    "officialResult": null
+    "officialResult": { "homeGoals": 6, "awayGoals": 1 }
   },
   {
     "id": "335",
@@ -3630,7 +3634,7 @@ globalThis.BRASILEIRAO_FIXTURES_2026 = [
     "away": "Santos",
     "date": "2026-11-02",
     "time": "20:00",
-    "officialResult": null
+    "officialResult": { "homeGoals": 2, "awayGoals": 1 }
   },
   {
     "id": "336",
@@ -3639,7 +3643,7 @@ globalThis.BRASILEIRAO_FIXTURES_2026 = [
     "away": "Bahia",
     "date": "2026-11-05",
     "time": "21:30",
-    "officialResult": null
+    "officialResult": { "homeGoals": 3, "awayGoals": 2 }
   },
   {
     "id": "337",
@@ -3648,7 +3652,7 @@ globalThis.BRASILEIRAO_FIXTURES_2026 = [
     "away": "Coritiba",
     "date": "2026-11-03",
     "time": "21:30",
-    "officialResult": null
+    "officialResult": { "homeGoals": 1, "awayGoals": 0 }
   },
   {
     "id": "338",
@@ -3657,7 +3661,7 @@ globalThis.BRASILEIRAO_FIXTURES_2026 = [
     "away": "Vasco",
     "date": "2026-11-04",
     "time": "19:30",
-    "officialResult": null
+    "officialResult": { "homeGoals": 1, "awayGoals": 3 }
   },
   {
     "id": "339",
@@ -3666,7 +3670,7 @@ globalThis.BRASILEIRAO_FIXTURES_2026 = [
     "away": "Fluminense",
     "date": "2026-11-06",
     "time": "20:00",
-    "officialResult": null
+    "officialResult": { "homeGoals": 0, "awayGoals": 3 }
   },
   {
     "id": "340",
@@ -3675,105 +3679,105 @@ globalThis.BRASILEIRAO_FIXTURES_2026 = [
     "away": "Mirassol",
     "date": "2026-11-03",
     "time": "19:30",
-    "officialResult": null
+    "officialResult": { "homeGoals": 1, "awayGoals": 2 }
   },
   {
     "id": "341",
     "round": 35,
     "home": "Flamengo",
     "away": "Athletico-PR",
-    "date": null,
-    "time": "--:--",
-    "officialResult": null
+    "date": "2026-11-18",
+    "time": "20:30",
+    "officialResult": { "homeGoals": 2, "awayGoals": 1 }
   },
   {
     "id": "342",
     "round": 35,
     "home": "Vasco",
     "away": "Internacional",
-    "date": null,
-    "time": "--:--",
-    "officialResult": null
+    "date": "2026-11-19",
+    "time": "19:30",
+    "officialResult": { "homeGoals": 2, "awayGoals": 1 }
   },
   {
     "id": "343",
     "round": 35,
     "home": "São Paulo",
     "away": "Fluminense",
-    "date": null,
-    "time": "--:--",
-    "officialResult": null
+    "date": "2026-11-19",
+    "time": "21:30",
+    "officialResult": { "homeGoals": 0, "awayGoals": 1 }
   },
   {
     "id": "344",
     "round": 35,
     "home": "Corinthians",
     "away": "Botafogo",
-    "date": null,
-    "time": "--:--",
-    "officialResult": null
+    "date": "2026-11-18",
+    "time": "21:30",
+    "officialResult": { "homeGoals": 4, "awayGoals": 0 }
   },
   {
     "id": "345",
     "round": 35,
     "home": "Mirassol",
     "away": "Atlético-MG",
-    "date": null,
-    "time": "--:--",
-    "officialResult": null
+    "date": "2026-11-14",
+    "time": "18:30",
+    "officialResult": { "homeGoals": 0, "awayGoals": 0 }
   },
   {
     "id": "346",
     "round": 35,
     "home": "Cruzeiro",
     "away": "Palmeiras",
-    "date": null,
-    "time": "--:--",
-    "officialResult": null
+    "date": "2026-11-18",
+    "time": "20:30",
+    "officialResult": { "homeGoals": 2, "awayGoals": 1 }
   },
   {
     "id": "347",
     "round": 35,
     "home": "Grêmio",
     "away": "Bahia",
-    "date": null,
-    "time": "--:--",
-    "officialResult": null
+    "date": "2026-11-18",
+    "time": "21:30",
+    "officialResult": { "homeGoals": 0, "awayGoals": 0 }
   },
   {
     "id": "348",
     "round": 35,
     "home": "Coritiba",
     "away": "Santos",
-    "date": null,
-    "time": "--:--",
-    "officialResult": null
+    "date": "2026-11-18",
+    "time": "19:30",
+    "officialResult": { "homeGoals": 0, "awayGoals": 1 }
   },
   {
     "id": "349",
     "round": 35,
     "home": "Vitória",
     "away": "Bragantino",
-    "date": null,
-    "time": "--:--",
-    "officialResult": null
+    "date": "2026-11-19",
+    "time": "19:30",
+    "officialResult": { "homeGoals": 2, "awayGoals": 1 }
   },
   {
     "id": "350",
     "round": 35,
     "home": "Remo",
     "away": "Chapecoense",
-    "date": null,
-    "time": "--:--",
-    "officialResult": null
+    "date": "2026-11-18",
+    "time": "20:00",
+    "officialResult": { "homeGoals": 2, "awayGoals": 0 }
   },
   {
     "id": "351",
     "round": 36,
     "home": "Fluminense",
     "away": "Mirassol",
-    "date": null,
-    "time": "--:--",
+    "date": "2026-11-22",
+    "time": "18:30",
     "officialResult": null
   },
   {
@@ -3781,8 +3785,8 @@ globalThis.BRASILEIRAO_FIXTURES_2026 = [
     "round": 36,
     "home": "Botafogo",
     "away": "São Paulo",
-    "date": null,
-    "time": "--:--",
+    "date": "2026-11-23",
+    "time": "20:00",
     "officialResult": null
   },
   {
@@ -3790,8 +3794,8 @@ globalThis.BRASILEIRAO_FIXTURES_2026 = [
     "round": 36,
     "home": "Santos",
     "away": "Grêmio",
-    "date": null,
-    "time": "--:--",
+    "date": "2026-11-23",
+    "time": "21:00",
     "officialResult": null
   },
   {
@@ -3799,17 +3803,17 @@ globalThis.BRASILEIRAO_FIXTURES_2026 = [
     "round": 36,
     "home": "Palmeiras",
     "away": "Flamengo",
-    "date": null,
-    "time": "--:--",
-    "officialResult": null
+    "date": "2026-11-21",
+    "time": "16:30",
+    "officialResult": { "homeGoals": 1, "awayGoals": 1 }
   },
   {
     "id": "355",
     "round": 36,
     "home": "Bragantino",
     "away": "Vasco",
-    "date": null,
-    "time": "--:--",
+    "date": "2026-11-22",
+    "time": "19:30",
     "officialResult": null
   },
   {
@@ -3817,8 +3821,8 @@ globalThis.BRASILEIRAO_FIXTURES_2026 = [
     "round": 36,
     "home": "Atlético-MG",
     "away": "Corinthians",
-    "date": null,
-    "time": "--:--",
+    "date": "2026-11-25",
+    "time": "20:00",
     "officialResult": null
   },
   {
@@ -3826,8 +3830,8 @@ globalThis.BRASILEIRAO_FIXTURES_2026 = [
     "round": 36,
     "home": "Internacional",
     "away": "Vitória",
-    "date": null,
-    "time": "--:--",
+    "date": "2026-11-23",
+    "time": "19:30",
     "officialResult": null
   },
   {
@@ -3835,8 +3839,8 @@ globalThis.BRASILEIRAO_FIXTURES_2026 = [
     "round": 36,
     "home": "Athletico-PR",
     "away": "Remo",
-    "date": null,
-    "time": "--:--",
+    "date": "2026-11-22",
+    "time": "16:00",
     "officialResult": null
   },
   {
@@ -3844,8 +3848,8 @@ globalThis.BRASILEIRAO_FIXTURES_2026 = [
     "round": 36,
     "home": "Bahia",
     "away": "Coritiba",
-    "date": null,
-    "time": "--:--",
+    "date": "2026-11-21",
+    "time": "17:30",
     "officialResult": null
   },
   {
@@ -3853,8 +3857,8 @@ globalThis.BRASILEIRAO_FIXTURES_2026 = [
     "round": 36,
     "home": "Chapecoense",
     "away": "Cruzeiro",
-    "date": null,
-    "time": "--:--",
+    "date": "2026-11-21",
+    "time": "21:00",
     "officialResult": null
   },
   {
@@ -3862,8 +3866,8 @@ globalThis.BRASILEIRAO_FIXTURES_2026 = [
     "round": 37,
     "home": "Fluminense",
     "away": "Cruzeiro",
-    "date": null,
-    "time": "--:--",
+    "date": "2026-11-27",
+    "time": "20:00",
     "officialResult": null
   },
   {
@@ -3871,8 +3875,8 @@ globalThis.BRASILEIRAO_FIXTURES_2026 = [
     "round": 37,
     "home": "Botafogo",
     "away": "Bahia",
-    "date": null,
-    "time": "--:--",
+    "date": "2026-11-28",
+    "time": "21:00",
     "officialResult": null
   },
   {
@@ -3880,8 +3884,8 @@ globalThis.BRASILEIRAO_FIXTURES_2026 = [
     "round": 37,
     "home": "São Paulo",
     "away": "Remo",
-    "date": null,
-    "time": "--:--",
+    "date": "2026-11-26",
+    "time": "20:00",
     "officialResult": null
   },
   {
@@ -3889,8 +3893,8 @@ globalThis.BRASILEIRAO_FIXTURES_2026 = [
     "round": 37,
     "home": "Corinthians",
     "away": "Grêmio",
-    "date": null,
-    "time": "--:--",
+    "date": "2026-11-29",
+    "time": "18:30",
     "officialResult": null
   },
   {
@@ -3898,8 +3902,8 @@ globalThis.BRASILEIRAO_FIXTURES_2026 = [
     "round": 37,
     "home": "Mirassol",
     "away": "Athletico-PR",
-    "date": null,
-    "time": "--:--",
+    "date": "2026-11-29",
+    "time": "18:30",
     "officialResult": null
   },
   {
@@ -3907,8 +3911,8 @@ globalThis.BRASILEIRAO_FIXTURES_2026 = [
     "round": 37,
     "home": "Atlético-MG",
     "away": "Vasco",
-    "date": null,
-    "time": "--:--",
+    "date": "2026-11-29",
+    "time": "19:30",
     "officialResult": null
   },
   {
@@ -3916,8 +3920,8 @@ globalThis.BRASILEIRAO_FIXTURES_2026 = [
     "round": 37,
     "home": "Internacional",
     "away": "Bragantino",
-    "date": null,
-    "time": "--:--",
+    "date": "2026-11-29",
+    "time": "18:30",
     "officialResult": null
   },
   {
@@ -3925,8 +3929,8 @@ globalThis.BRASILEIRAO_FIXTURES_2026 = [
     "round": 37,
     "home": "Coritiba",
     "away": "Flamengo",
-    "date": null,
-    "time": "--:--",
+    "date": "2026-11-29",
+    "time": "16:00",
     "officialResult": null
   },
   {
@@ -3934,8 +3938,8 @@ globalThis.BRASILEIRAO_FIXTURES_2026 = [
     "round": 37,
     "home": "Vitória",
     "away": "Santos",
-    "date": null,
-    "time": "--:--",
+    "date": "2026-11-29",
+    "time": "16:00",
     "officialResult": null
   },
   {
@@ -3943,8 +3947,8 @@ globalThis.BRASILEIRAO_FIXTURES_2026 = [
     "round": 37,
     "home": "Chapecoense",
     "away": "Palmeiras",
-    "date": null,
-    "time": "--:--",
+    "date": "2026-11-24",
+    "time": "18:00",
     "officialResult": null
   },
   {
@@ -3952,8 +3956,8 @@ globalThis.BRASILEIRAO_FIXTURES_2026 = [
     "round": 38,
     "home": "Flamengo",
     "away": "Chapecoense",
-    "date": null,
-    "time": "--:--",
+    "date": "2026-12-02",
+    "time": "21:30",
     "officialResult": null
   },
   {
@@ -3961,8 +3965,8 @@ globalThis.BRASILEIRAO_FIXTURES_2026 = [
     "round": 38,
     "home": "Vasco",
     "away": "Vitória",
-    "date": null,
-    "time": "--:--",
+    "date": "2026-12-02",
+    "time": "21:30",
     "officialResult": null
   },
   {
@@ -3970,8 +3974,8 @@ globalThis.BRASILEIRAO_FIXTURES_2026 = [
     "round": 38,
     "home": "Santos",
     "away": "Botafogo",
-    "date": null,
-    "time": "--:--",
+    "date": "2026-12-02",
+    "time": "21:30",
     "officialResult": null
   },
   {
@@ -3979,8 +3983,8 @@ globalThis.BRASILEIRAO_FIXTURES_2026 = [
     "round": 38,
     "home": "Palmeiras",
     "away": "Coritiba",
-    "date": null,
-    "time": "--:--",
+    "date": "2026-12-02",
+    "time": "21:30",
     "officialResult": null
   },
   {
@@ -3988,8 +3992,8 @@ globalThis.BRASILEIRAO_FIXTURES_2026 = [
     "round": 38,
     "home": "Bragantino",
     "away": "Fluminense",
-    "date": null,
-    "time": "--:--",
+    "date": "2026-12-02",
+    "time": "21:30",
     "officialResult": null
   },
   {
@@ -3997,8 +4001,8 @@ globalThis.BRASILEIRAO_FIXTURES_2026 = [
     "round": 38,
     "home": "Cruzeiro",
     "away": "Internacional",
-    "date": null,
-    "time": "--:--",
+    "date": "2026-12-02",
+    "time": "21:30",
     "officialResult": null
   },
   {
@@ -4006,8 +4010,8 @@ globalThis.BRASILEIRAO_FIXTURES_2026 = [
     "round": 38,
     "home": "Grêmio",
     "away": "Mirassol",
-    "date": null,
-    "time": "--:--",
+    "date": "2026-12-02",
+    "time": "21:30",
     "officialResult": null
   },
   {
@@ -4015,8 +4019,8 @@ globalThis.BRASILEIRAO_FIXTURES_2026 = [
     "round": 38,
     "home": "Athletico-PR",
     "away": "São Paulo",
-    "date": null,
-    "time": "--:--",
+    "date": "2026-12-02",
+    "time": "21:30",
     "officialResult": null
   },
   {
@@ -4024,8 +4028,8 @@ globalThis.BRASILEIRAO_FIXTURES_2026 = [
     "round": 38,
     "home": "Bahia",
     "away": "Atlético-MG",
-    "date": null,
-    "time": "--:--",
+    "date": "2026-12-02",
+    "time": "21:30",
     "officialResult": null
   },
   {
@@ -4033,8 +4037,8 @@ globalThis.BRASILEIRAO_FIXTURES_2026 = [
     "round": 38,
     "home": "Remo",
     "away": "Corinthians",
-    "date": null,
-    "time": "--:--",
+    "date": "2026-12-02",
+    "time": "21:30",
     "officialResult": null
   }
 ];
