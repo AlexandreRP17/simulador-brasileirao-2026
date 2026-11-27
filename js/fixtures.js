@@ -3778,7 +3778,7 @@ globalThis.BRASILEIRAO_FIXTURES_2026 = [
     "away": "Mirassol",
     "date": "2026-11-22",
     "time": "18:30",
-    "officialResult": null
+    "officialResult": { "homeGoals": 1, "awayGoals": 0 }
   },
   {
     "id": "352",
@@ -3787,7 +3787,7 @@ globalThis.BRASILEIRAO_FIXTURES_2026 = [
     "away": "São Paulo",
     "date": "2026-11-23",
     "time": "20:00",
-    "officialResult": null
+    "officialResult": { "homeGoals": 1, "awayGoals": 1 }
   },
   {
     "id": "353",
@@ -3796,7 +3796,7 @@ globalThis.BRASILEIRAO_FIXTURES_2026 = [
     "away": "Grêmio",
     "date": "2026-11-23",
     "time": "21:00",
-    "officialResult": null
+    "officialResult": { "homeGoals": 0, "awayGoals": 2 }
   },
   {
     "id": "354",
@@ -3814,7 +3814,7 @@ globalThis.BRASILEIRAO_FIXTURES_2026 = [
     "away": "Vasco",
     "date": "2026-11-22",
     "time": "19:30",
-    "officialResult": null
+    "officialResult": { "homeGoals": 1, "awayGoals": 0 }
   },
   {
     "id": "356",
@@ -3823,7 +3823,7 @@ globalThis.BRASILEIRAO_FIXTURES_2026 = [
     "away": "Corinthians",
     "date": "2026-11-25",
     "time": "20:00",
-    "officialResult": null
+    "officialResult": { "homeGoals": 1, "awayGoals": 1 }
   },
   {
     "id": "357",
@@ -3832,7 +3832,7 @@ globalThis.BRASILEIRAO_FIXTURES_2026 = [
     "away": "Vitória",
     "date": "2026-11-23",
     "time": "19:30",
-    "officialResult": null
+    "officialResult": { "homeGoals": 2, "awayGoals": 5 }
   },
   {
     "id": "358",
@@ -3841,7 +3841,7 @@ globalThis.BRASILEIRAO_FIXTURES_2026 = [
     "away": "Remo",
     "date": "2026-11-22",
     "time": "16:00",
-    "officialResult": null
+    "officialResult": { "homeGoals": 4, "awayGoals": 2 }
   },
   {
     "id": "359",
@@ -3850,7 +3850,7 @@ globalThis.BRASILEIRAO_FIXTURES_2026 = [
     "away": "Coritiba",
     "date": "2026-11-21",
     "time": "17:30",
-    "officialResult": null
+    "officialResult": { "homeGoals": 0, "awayGoals": 1 }
   },
   {
     "id": "360",
@@ -3859,7 +3859,7 @@ globalThis.BRASILEIRAO_FIXTURES_2026 = [
     "away": "Cruzeiro",
     "date": "2026-11-21",
     "time": "21:00",
-    "officialResult": null
+    "officialResult": { "homeGoals": 1, "awayGoals": 2 }
   },
   {
     "id": "361",
@@ -3886,7 +3886,7 @@ globalThis.BRASILEIRAO_FIXTURES_2026 = [
     "away": "Remo",
     "date": "2026-11-26",
     "time": "20:00",
-    "officialResult": null
+    "officialResult": { "homeGoals": 3, "awayGoals": 1 }
   },
   {
     "id": "364",
@@ -3949,7 +3949,7 @@ globalThis.BRASILEIRAO_FIXTURES_2026 = [
     "away": "Palmeiras",
     "date": "2026-11-24",
     "time": "18:00",
-    "officialResult": null
+    "officialResult": { "homeGoals": 3, "awayGoals": 0 }
   },
   {
     "id": "371",

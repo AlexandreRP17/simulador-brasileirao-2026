@@ -17,7 +17,7 @@ const officialResultsIncludedInBase = new Set(fixtures
   .map(fixture => fixture.id));
 let teams = initialTeams.map(team => team.slice());
 let scores = {};
-const currentSeasonRound = 36;
+const currentSeasonRound = 37;
 let currentRound = currentSeasonRound;
 const $ = id => document.getElementById(id);
 const teamNames = initialTeams.map(team => team[0]);
@@ -26,7 +26,7 @@ const sortClubsAlphabetically = clubs => clubs.sort((a,b) => a.localeCompare(b,'
 const copaDoBrasilContenders = sortClubsAlphabetically([resolveLeagueClub('Gr\u00eamio'),'Palmeiras']);
 const cupContenders = {
   lib:sortClubsAlphabetically(['Palmeiras','Estudiantes']),
-  sula:sortClubsAlphabetically([resolveLeagueClub('Atl\u00e9tico-MG'),'Boca Juniors']),
+  sula:sortClubsAlphabetically(['Boca Juniors']),
   cdb:copaDoBrasilContenders,
   vice:copaDoBrasilContenders,
 };
@@ -59,9 +59,9 @@ function renderStandingsClub(name) {
   return `<div class="standings-club">${renderCrest(name)}<span class="club-name">${name}</span></div>`;
 }
 
-function fillSelect(id) {
+function fillSelect(id, initialValue = '') {
   $(id).innerHTML = '<option value="">Selecione um clube</option>' + cupContenders[id].map(name => '<option value="' + name + '">' + name + '</option>').join('');
-  $(id).value = '';
+  $(id).value = initialValue;
 }
 
 const copaSemifinalOpponents = new Map([
@@ -121,7 +121,7 @@ function syncCopaFinalistOptions() {
 }
 
 fillSelect('lib');
-fillSelect('sula');
+fillSelect('sula', 'Boca Juniors');
 fillSelect('cdb');
 fillSelect('vice');
 $('roundSelect').innerHTML = Array.from({length:38}, (_, index) => '<option value="' + (index + 1) + '">Rodada ' + (index + 1) + '</option>').join('');
@@ -203,6 +203,16 @@ function getQualification(rows) {
     selected.vice='';
     notes.push(copaConflictMessage+' A escolha incompat\u00edvel foi ignorada na proje\u00e7\u00e3o.');
   }else if(copaSelectionNotice)notes.push(copaSelectionNotice);
+  const copaFinalists = cupContenders.cdb;
+  let inferredCopaFinalist = false;
+  if (selected.cdb && !selected.vice && copaFinalists.includes(selected.cdb)) {
+    selected.vice = copaFinalists.find(club => club !== selected.cdb) || '';
+    inferredCopaFinalist = Boolean(selected.vice);
+  } else if (!selected.cdb && selected.vice && copaFinalists.includes(selected.vice)) {
+    selected.cdb = copaFinalists.find(club => club !== selected.vice) || '';
+    inferredCopaFinalist = Boolean(selected.cdb);
+  }
+  if (inferredCopaFinalist) notes.push('Gr\u00eamio e Palmeiras s\u00e3o os finalistas da Copa do Brasil. Como apenas um deles foi escolhido no seletor, o outro foi considerado como finalista restante para calcular a distribui\u00e7\u00e3o das vagas.');
   const pos=Object.fromEntries(rows.map((row,index)=>[row.name,index+1]));
   const eligible=name=>Boolean(name&&pos[name]&&pos[name]<=(rows.length===20?rows.length-4:rows.length));
   const groups=new Map(),pre=new Map(),externalGroups=new Map();
@@ -216,7 +226,21 @@ function getQualification(rows) {
     else notes.push(club+' foi escolhido como campe\u00e3o da '+title+', mas aparece entre os quatro \u00faltimos. O simulador o exclui provisoriamente das vagas; a regra da CONMEBOL aplic\u00e1vel a 2027 ainda precisa ser confirmada.');
   });
   if(selected.lib&&selected.lib===selected.sula)notes.push('O mesmo clube foi escolhido como campe\u00e3o da Libertadores e da Sul-Americana. Como essa combina\u00e7\u00e3o n\u00e3o ocorre em um cen\u00e1rio normal das competi\u00e7\u00f5es, ele foi contado uma \u00fanica vez.');
-  let extraGroups=0,extraPre=0;
+  let extraGroups=0,extraPre=0,guaranteedCopaPre=false;
+  const gremioFinalista = resolveLeagueClub('Gr\u00eamio');
+  const palmeirasFinalista = 'Palmeiras';
+  if (!selected.cdb && !selected.vice) {
+    if (eligible(gremioFinalista)) {
+      addGroup(gremioFinalista, 'Copa do Brasil: vaga direta garantida ao finalista');
+      if (eligible(palmeirasFinalista) && pos[palmeirasFinalista] <= 5) {
+        extraPre++;
+        guaranteedCopaPre=true;
+      }
+      notes.push('Gr\u00eamio e Palmeiras j\u00e1 est\u00e3o na final da Copa do Brasil. Se Gr\u00eamio permanecer fora das quatro \u00faltimas posi\u00e7\u00f5es, ter\u00e1 vaga na fase de grupos em qualquer resultado da final: como campe\u00e3o, pela vaga do t\u00edtulo; como vice, pela transfer\u00eancia da vaga direta prevista no REC da S\u00e9rie A. Como Palmeiras ocupa uma vaga de grupos no Brasileir\u00e3o, a vaga preliminar da Copa \u00e9 redistribu\u00edda ao clube mais bem colocado que ainda n\u00e3o esteja classificado.');
+    } else {
+      notes.push('Gr\u00eamio est\u00e1 entre os quatro \u00faltimos na classifica\u00e7\u00e3o projetada. O simulador n\u00e3o lhe atribui provisoriamente a vaga da Copa do Brasil; o destino oficial da vaga para um finalista rebaixado depende de confirma\u00e7\u00e3o regulamentar para 2027.');
+    }
+  }
   {
     const champ=selected.cdb,vice=selected.vice;
     const champGroupElsewhere=Boolean(champ&&eligible(champ)&&(groups.has(champ)||pos[champ]<=4));
@@ -251,9 +275,13 @@ function getQualification(rows) {
       else addPre(vice,'Copa do Brasil: vice-campe\u00e3o');
     }else if(vice){extraPre++;notes.push(vice+' foi escolhido vice-campe\u00e3o da Copa do Brasil, mas est\u00e1 entre os quatro \u00faltimos. O simulador o exclui provisoriamente e repassa a vaga preliminar no modelo atual; a regra oficial para 2027 ainda precisa ser confirmada.');}
   }
-  const leagueGroups=[],leaguePre=[];
+  const leagueGroups=rows.slice(0,4).filter(row=>eligible(row.name)&&groups.has(row.name)).map(row=>row.name),leaguePre=[];
   for(const row of rows){if(leagueGroups.length>=4+extraGroups)break;if(!eligible(row.name)||groups.has(row.name)||pre.has(row.name))continue;addGroup(row.name,'Brasileirao: fase de grupos');leagueGroups.push(row.name);}
   for(const row of rows){if(leaguePre.length>=1+extraPre)break;if(!eligible(row.name)||groups.has(row.name)||pre.has(row.name))continue;addPre(row.name,'Brasileirao: fase preliminar');leaguePre.push(row.name);}
+  if (guaranteedCopaPre) {
+    const recipient=leaguePre[leaguePre.length-1];
+    notes.push(recipient ? `Na classifica\u00e7\u00e3o projetada, a vaga preliminar adicional chega a ${recipient}, em ${pos[recipient]}\u00ba lugar.` : 'A vaga preliminar adicional n\u00e3o p\u00f4de ser atribu\u00edda com os clubes eleg\u00edveis da classifica\u00e7\u00e3o atual.');
+  }
   const sulaClubs=[];
   for(const row of rows){if(sulaClubs.length>=6)break;if(eligible(row.name)&&!groups.has(row.name)&&!pre.has(row.name))sulaClubs.push(row.name);}
   const status=Object.fromEntries(rows.map(row=>[row.name,{phase:groups.has(row.name)?'groups':pre.has(row.name)?'pre':sulaClubs.includes(row.name)?'sula':eligible(row.name)?'':'relegation',sources:groups.get(row.name)||pre.get(row.name)||[]}]));
@@ -271,7 +299,7 @@ function renderTable() {
   $('simulationStatus').textContent = simulatedCount ? `Projeção alterada · ${simulatedCount} placar${simulatedCount === 1 ? '' : 'es'} simulado${simulatedCount === 1 ? '' : 's'}` : '';
   $('directCount').textContent=q.direct;
   $('preCount').textContent=q.pre;
-  const qualifiedLeagueClubs=[...Object.keys(q.groups),...Object.keys(q.preliminary)].filter(name=>q.pos[name]);
+  const qualifiedLeagueClubs=q.leagueQualified.filter(name=>q.pos[name]);
   $('lastPlace').textContent=qualifiedLeagueClubs.length?Math.max(...qualifiedLeagueClubs.map(name=>q.pos[name]))+'\u00ba':'-';
   $('explain').innerHTML='<div class="warn"><b>Proje\u00e7\u00e3o de vagas para 2027</b><ul class="result-list">'+q.notes.map(note=>'<li>'+note+'</li>').join('')+'</ul></div>';
   const rowMarkup=(row,index)=>{
@@ -301,7 +329,7 @@ $('roundProgress').addEventListener('click', event => {
 $('cdb').addEventListener('change',()=>{syncCopaFinalistOptions();renderTable()});
 $('vice').addEventListener('change',()=>{syncCopaFinalistOptions();renderTable()});
 $('clearScores').addEventListener('click',()=>{scores={};renderFixtures();renderTable()});
-$('reset').addEventListener('click',()=>{['lib','sula','cdb','vice'].forEach(id=>$(id).value='');syncCopaFinalistOptions();renderTable()});
+$('reset').addEventListener('click',()=>{['lib','cdb','vice'].forEach(id=>$(id).value='');$('sula').value='Boca Juniors';syncCopaFinalistOptions();renderTable()});
 $('toggleStandings').addEventListener('click',()=>{
   const content=$('standingsContent'),button=$('toggleStandings');
   const card=$('standingsCard');

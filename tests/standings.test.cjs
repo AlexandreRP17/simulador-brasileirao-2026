@@ -92,7 +92,7 @@ function rowByName(rows, name) {
 test('round navigation traverses all rounds 1 through 38 and disables both boundaries', () => {
   const api = createStandingsContext();
   assert.equal(api.getRoundOptionCount(), 38);
-  assert.equal(api.getRound(), 36);
+  assert.equal(api.getRound(), 37);
   api.selectRound(1);
   assert.equal(api.isRoundDisabled('prevRound'), true);
   assert.equal(api.isRoundDisabled('nextRound'), false);
@@ -136,7 +136,7 @@ test('hiding and showing the standings preserves simulated and official state', 
   const officialResult = JSON.stringify(official.officialResult);
   api.setSelect('lib', 'Flamengo');
   api.setSelect('cdb', 'Palmeiras');
-  api.setScores({ '355': [2, 1] });
+  api.setScores({ '366': [2, 1] });
   const before = api.getStandingsHtml();
   api.click('toggleStandings');
   assert.equal(api.isStandingsHidden(), true);
@@ -151,25 +151,45 @@ test('hiding and showing the standings preserves simulated and official state', 
   assert.deepEqual(JSON.parse(JSON.stringify(official.officialResult)), JSON.parse(officialResult));
 });
 
-test('champion selectors start empty and default projection uses four groups and one preliminary place', () => {
+test('confirmed Boca Juniors title is selected by default while other champion selectors start empty', () => {
   const api = createStandingsContext();
   const options = id => [...api.getInnerHtml(id).matchAll(/<option value="([^"]*)"/g)].map(match => match[1]).slice(1);
-  for (const id of ['lib', 'sula', 'cdb', 'vice']) {
+  for (const id of ['lib', 'cdb', 'vice']) {
     assert.equal(api.getSelect(id), '');
     assert.match(api.getInnerHtml(id), /Selecione um clube/);
   }
+  assert.equal(api.getSelect('sula'), 'Boca Juniors');
+  assert.match(api.getInnerHtml('sula'), /Selecione um clube/);
   const atletico = api.getRows().find(row => row.name.includes('Atl') && row.name.includes('MG')).name;
   assert.deepEqual(options('lib'), ['Estudiantes','Palmeiras']);
-  assert.deepEqual(options('sula'), [atletico,'Boca Juniors']);
+  assert.deepEqual(options('sula'), ['Boca Juniors']);
   const copaOptions = ['Grêmio','Palmeiras'];
   assert.deepEqual(options('cdb'), copaOptions);
   assert.deepEqual(options('vice'), copaOptions);
   const qualification = api.getQualification();
-  assert.equal(qualification.direct, 4);
-  assert.equal(qualification.pre, 1);
-  assert.equal(qualification.leagueQualified.length, 5);
-  assert.match(qualification.notes.join(' '), /Nenhum campe\u00e3o foi presumido/);
+  assert.equal(qualification.direct, 6);
+  assert.equal(qualification.pre, 2);
+  assert.equal(qualification.leagueQualified.length, 6);
+  assert.equal(qualification.externalGroups['Boca Juniors'], 'Campe\u00e3o da Sul-Americana');
+  assert.equal(qualification.status['Gr\u00eamio'].phase, 'groups');
+  assert.equal(qualification.status.Bahia.phase, 'pre');
+  assert.equal(api.getText('lastPlace'), '6\u00ba');
+  assert.match(qualification.notes.join(' '), /vaga preliminar adicional chega a Bahia, em 6\u00ba lugar/);
   assert.equal(api.getRows().length, 20);
+});
+
+test('Copa do Brasil finalists guarantee Grêmio in groups and pass an extra preliminary place to Bahia', () => {
+  for (const champion of ['Gr\u00eamio', 'Palmeiras']) {
+    const api = createStandingsContext();
+    api.changeSelect('cdb', champion);
+    const qualification = api.getQualification();
+    assert.equal(qualification.status['Gr\u00eamio'].phase, 'groups');
+    assert.equal(qualification.status.Bahia.phase, 'pre');
+    assert.equal(qualification.groups['Gr\u00eamio'].length, 1, 'Grêmio is counted once');
+    assert.deepEqual(Object.keys(qualification.preliminary).sort((a, b) => qualification.pos[a] - qualification.pos[b]), ['Athletico-PR', 'Bahia']);
+    assert.equal(qualification.direct, 6);
+    assert.equal(qualification.pre, 2);
+  }
 });
 
 test('selecting, changing, and clearing a Libertadores champion updates the projection', () => {
@@ -178,25 +198,30 @@ test('selecting, changing, and clearing a Libertadores champion updates the proj
   const second = api.getRows()[1].name;
   api.changeSelect('lib', first);
   const selected = api.getQualification();
-  assert.equal(selected.direct, 5);
+  assert.equal(selected.direct, 6);
   assert.ok(selected.groups[first].includes('Campe\u00e3o da Libertadores'));
   api.changeSelect('lib', second);
   assert.ok(api.getQualification().groups[second].includes('Campe\u00e3o da Libertadores'));
   assert.equal(api.getQualification().groups[first]?.includes('Campe\u00e3o da Libertadores') || false, false);
   api.changeSelect('lib', '');
-  assert.equal(api.getQualification().direct, 4);
+  assert.equal(api.getQualification().direct, 6);
   assert.equal(api.getSelect('lib'), '');
 });
 
 test('Copa do Brasil finalist in the projected relegation zone follows the provisional exclusion policy', () => {
   const api = createStandingsContext();
   const champion = 'Grêmio';
+  const names = api.initialTeams.map(team => team[0]);
+  api.setTeams([...names.filter(name => name !== champion), champion].map((name, index) => {
+    const wins = 19 - index;
+    return [name, 38, wins, 0, 38 - wins, 0, 3 * wins, 100 - index, 40];
+  }));
   api.changeSelect('cdb', champion);
   const qualification = api.getQualification();
   assert.equal(qualification.groups[champion], undefined);
   assert.ok(qualification.notes.some(note => note.includes('Grêmio') && note.includes('quatro últimos')));
-  assert.equal(qualification.direct, 4);
-  assert.equal(qualification.pre, 1);
+  assert.equal(qualification.direct, 6);
+  assert.equal(qualification.pre, 2);
   assert.match(api.getStandingsHtml(), new RegExp(`data-club="${champion}" data-qualification="relegation"`));
 });
 
@@ -266,14 +291,14 @@ test('foreign Libertadores champion gets a separate direct place without enterin
   api.changeSelect('lib', 'Estudiantes');
   const qualification = api.getQualification();
   assert.equal(api.getSelect('lib'), 'Estudiantes');
-  assert.equal(qualification.direct, 5);
+  assert.equal(qualification.direct, 7);
   assert.equal(qualification.externalGroups.Estudiantes, 'Campe\u00e3o da Libertadores');
   assert.equal(qualification.groups.Estudiantes, undefined);
   assert.equal(qualification.pos.Estudiantes, undefined);
-  assert.equal(qualification.leagueQualified.length, 5);
+  assert.equal(qualification.leagueQualified.length, 6);
   assert.ok(qualification.notes.join(' ').includes('Estudiantes n\u00e3o disputa o Brasileir\u00e3o 2026'));
   api.changeSelect('lib', '');
-  assert.equal(api.getQualification().direct, 4);
+  assert.equal(api.getQualification().direct, 6);
 });
 
 test('invalid identical Copa do Brasil finalists are rejected by qualification projection', () => {
@@ -339,6 +364,7 @@ test('standings use circular position markers and show local crests beside club 
 
 test('base records Bragantino with corrected goals and +3 goal difference', () => {
   const api = createStandingsContext();
+  api.fixtures.filter(fixture => fixture.round > 35).forEach(fixture => { fixture.officialResult = null; });
   const row = rowByName(api.getRows(), 'Bragantino');
   assert.ok(row, api.getRows().map(team => JSON.stringify(team.name)).join(', '));
 
@@ -349,6 +375,7 @@ test('base records Bragantino with corrected goals and +3 goal difference', () =
 
 test('official 1-1 in round 31 between Corinthians and Vitória is read-only and reflected in the base standings', () => {
   const api = createStandingsContext();
+  api.fixtures.filter(fixture => fixture.round > 35).forEach(fixture => { fixture.officialResult = null; });
   const fixture = api.fixtures.find(item => item.id === '304');
   assert.deepEqual(JSON.parse(JSON.stringify(fixture.officialResult)), { homeGoals: 1, awayGoals: 1 });
 
@@ -377,17 +404,66 @@ test('official Palmeiras 1-1 Flamengo in round 36 is read-only and updates both 
   assert.match(round.fixtures, /<b class="official-score"[^>]*>1 × 1<\/b>/);
   assert.doesNotMatch(round.fixtures, /class="score"[^>]*data-id="354"/);
 
+  api.fixtures.filter(item => item.round >= 36 && item.id !== '354').forEach(item => { item.officialResult = null; });
+  const officialResult = fixture.officialResult;
+  fixture.officialResult = null;
+  const beforeRows = api.getRows();
+  fixture.officialResult = officialResult;
   const rows = api.getRows();
   const palmeiras = rowByName(rows, 'Palmeiras');
   const flamengo = rowByName(rows, 'Flamengo');
-  assert.deepEqual([palmeiras.j, palmeiras.e, palmeiras.pts, palmeiras.gp, palmeiras.gc, palmeiras.sg], [36, 11, 74, 64, 26, 38]);
-  assert.deepEqual([flamengo.j, flamengo.e, flamengo.pts, flamengo.gp, flamengo.gc, flamengo.sg], [36, 8, 80, 74, 31, 43]);
+  const palmeirasBefore = rowByName(beforeRows, 'Palmeiras');
+  const flamengoBefore = rowByName(beforeRows, 'Flamengo');
+  assert.deepEqual([palmeiras.j, palmeiras.e, palmeiras.pts, palmeiras.gp, palmeiras.gc, palmeiras.sg], [palmeirasBefore.j + 1, palmeirasBefore.e + 1, palmeirasBefore.pts + 1, palmeirasBefore.gp + 1, palmeirasBefore.gc + 1, palmeirasBefore.sg]);
+  assert.deepEqual([flamengo.j, flamengo.e, flamengo.pts, flamengo.gp, flamengo.gc, flamengo.sg], [flamengoBefore.j + 1, flamengoBefore.e + 1, flamengoBefore.pts + 1, flamengoBefore.gp + 1, flamengoBefore.gc + 1, flamengoBefore.sg]);
+});
+
+test('all confirmed results in rounds 36 and 37 are assigned to the right fixture and locked', () => {
+  const api = createStandingsContext();
+  const expected = {
+    '351': ['Fluminense', 'Mirassol', 1, 0],
+    '352': ['Botafogo', 'São Paulo', 1, 1],
+    '353': ['Santos', 'Grêmio', 0, 2],
+    '354': ['Palmeiras', 'Flamengo', 1, 1],
+    '355': ['Bragantino', 'Vasco', 1, 0],
+    '356': ['Atlético-MG', 'Corinthians', 1, 1],
+    '357': ['Internacional', 'Vitória', 2, 5],
+    '358': ['Athletico-PR', 'Remo', 4, 2],
+    '359': ['Bahia', 'Coritiba', 0, 1],
+    '360': ['Chapecoense', 'Cruzeiro', 1, 2],
+    '363': ['São Paulo', 'Remo', 3, 1],
+    '370': ['Chapecoense', 'Palmeiras', 3, 0],
+  };
+
+  for (const [id, [home, away, homeGoals, awayGoals]] of Object.entries(expected)) {
+    const fixture = api.fixtures.find(item => item.id === id);
+    assert.ok(fixture, `fixture ${id} exists`);
+    assert.equal(fixture.home, home, `${id} home club`);
+    assert.equal(fixture.away, away, `${id} away club`);
+    assert.equal(fixture.round, Number(id) <= 360 ? 36 : 37, `${id} round`);
+    assert.deepEqual(JSON.parse(JSON.stringify(fixture.officialResult)), { homeGoals, awayGoals }, `${id} official score`);
+    const card = api.selectRound(fixture.round).fixtures.match(new RegExp(`<article class="fixture[^>]*data-fixture-id="${id}"[\\s\\S]*?<\\/article>`))?.[0];
+    assert.ok(card, `${id} card is rendered`);
+    assert.match(card, new RegExp(`<b class="official-score"[^>]*>${homeGoals} × ${awayGoals}<\\/b>`));
+    assert.doesNotMatch(card, new RegExp(`<input class="score"[^>]*data-id="${id}"`));
+  }
+});
+
+test('Boca Juniors is the only Sula option, selected by default, and stays separate from the league table', () => {
+  const api = createStandingsContext();
+  const options = [...api.getInnerHtml('sula').matchAll(/<option value="([^"]*)"/g)].map(match => match[1]).slice(1);
+  assert.deepEqual(options, ['Boca Juniors']);
+  assert.equal(api.getSelect('sula'), 'Boca Juniors');
+  const qualification = api.getQualification();
+  assert.equal(qualification.externalGroups['Boca Juniors'], 'Campeão da Sul-Americana');
+  assert.equal(qualification.groups['Boca Juniors'], undefined);
+  assert.equal(qualification.pos['Boca Juniors'], undefined);
 });
 
 test('official results through round 35 and the postponed round-21 match are locked and applied once', () => {
   const api = createStandingsContext();
-  // Keep this historical snapshot at the end of round 35; round 36 is asserted separately.
-  api.fixtures.find(fixture => fixture.id === '354').officialResult = null;
+  // Keep this historical snapshot at the end of round 35; later rounds are asserted separately.
+  api.fixtures.filter(fixture => fixture.round > 35).forEach(fixture => { fixture.officialResult = null; });
   const expected = {
     '210': [0, 2],
     '311': [3, 2], '312': [3, 2], '313': [1, 1], '314': [2, 0], '315': [1, 1],
@@ -437,13 +513,13 @@ test('official results through round 35 and the postponed round-21 match are loc
 
 test('a simulated win updates games, goals, goal difference, wins, losses, and points', () => {
   const api = createStandingsContext();
-  api.selectRound(36);
-  const fixture = api.fixtures.find(game => game.id === '355'); // Bragantino x Vasco
+  api.selectRound(37);
+  const fixture = api.fixtures.find(game => game.id === '366'); // Atlético-MG x Vasco
   const before = api.getRows();
   const homeBefore = rowByName(before, fixture.home);
   const awayBefore = rowByName(before, fixture.away);
-  api.enterScore('355', 0, 2);
-  api.enterScore('355', 1, 1);
+  api.enterScore('366', 0, 2);
+  api.enterScore('366', 1, 1);
   const rows = api.getRows();
   const home = rowByName(rows, fixture.home);
   const away = rowByName(rows, fixture.away);
@@ -453,8 +529,8 @@ test('a simulated win updates games, goals, goal difference, wins, losses, and p
 
 test('entering score fields recalculates and rerenders both standings tables', () => {
   const api = createStandingsContext();
-  api.selectRound(36);
-  const fixture = api.fixtures.find((game) => game.id === '355');
+  api.selectRound(37);
+  const fixture = api.fixtures.find((game) => game.id === '366');
   const beforeRows = api.getRows();
   const beforeHome = rowByName(beforeRows, fixture.home);
   const beforeAway = rowByName(beforeRows, fixture.away);
@@ -480,40 +556,44 @@ test('all simulatable fixtures resolve to clubs in the base table', () => {
 
 test('changing a simulated score recalculates standings without accumulating the previous result', () => {
   const api = createStandingsContext();
-  api.selectRound(36);
-  api.enterScore('355', 0, 2); // Bragantino x Vasco
-  api.enterScore('355', 1, 1);
-  api.enterScore('355', 0, 0);
-  api.enterScore('355', 1, 1);
+  api.selectRound(37);
+  const fixture = api.fixtures.find(game => game.id === '366');
+  const before = api.getRows();
+  const homeBefore = rowByName(before, fixture.home);
+  const awayBefore = rowByName(before, fixture.away);
+  api.enterScore('366', 0, 2);
+  api.enterScore('366', 1, 1);
+  api.enterScore('366', 0, 0);
+  api.enterScore('366', 1, 1);
   const rows = api.getRows();
-  const fixture = api.fixtures.find(game => game.id === '355');
   const home = rowByName(rows, fixture.home);
   const away = rowByName(rows, fixture.away);
-  assert.deepEqual([home.j, home.v, home.e, home.d, home.pts], [36, 13, 8, 15, 47]);
-  assert.deepEqual([away.j, away.v, away.e, away.d, away.pts], [36, 14, 8, 14, 50]);
+  assert.deepEqual([home.j, home.v, home.e, home.d, home.pts], [homeBefore.j + 1, homeBefore.v, homeBefore.e, homeBefore.d + 1, homeBefore.pts]);
+  assert.deepEqual([away.j, away.v, away.e, away.d, away.pts], [awayBefore.j + 1, awayBefore.v + 1, awayBefore.e, awayBefore.d, awayBefore.pts + 3]);
 });
 
 test('clearing simulated scores restores the base standings', () => {
   const api = createStandingsContext();
   const before = api.getRows().map(({ name, j, v, e, d, pts, gp, gc, sg }) => ({ name, j, v, e, d, pts, gp, gc, sg }));
   api.setSelect('lib', 'Flamengo');
-  api.setScores({ '355': [2, 1] });
+  api.setScores({ '366': [2, 1] });
   api.click('clearScores');
   assert.equal(api.getSelect('lib'), 'Flamengo');
 
   assert.deepEqual(api.getRows().map(({ name, j, v, e, d, pts, gp, gc, sg }) => ({ name, j, v, e, d, pts, gp, gc, sg })), before);
-  assert.equal(api.getScore('355'), undefined);
+  assert.equal(api.getScore('366'), undefined);
 });
 
 test('restoring the initial scenario clears cup selectors but preserves simulated scores', () => {
   const api = createStandingsContext();
-  api.setScores({ '355': [2, 1] });
+  api.setScores({ '366': [2, 1] });
   for (const [id, club] of [['lib', 'Estudiantes'], ['sula', 'Atlético-MG'], ['cdb', 'Grêmio'], ['vice', 'Palmeiras']]) api.setSelect(id, club);
   api.click('reset');
-  for (const id of ['lib', 'sula', 'cdb', 'vice']) assert.equal(api.getSelect(id), '');
-  assert.deepEqual(api.getScore('355'), [2, 1]);
-  assert.equal(api.getQualification().direct, 4);
-  assert.equal(api.getQualification().pre, 1);
+  for (const id of ['lib', 'cdb', 'vice']) assert.equal(api.getSelect(id), '');
+  assert.equal(api.getSelect('sula'), 'Boca Juniors');
+  assert.deepEqual(api.getScore('366'), [2, 1]);
+  assert.equal(api.getQualification().direct, 6);
+  assert.equal(api.getQualification().pre, 2);
 });
 
 test('scores injected for official fixtures are ignored and official results stay intact', () => {
@@ -546,7 +626,7 @@ test('simulated standings continue to feed the qualification projection', () => 
   api.setSelect('sula', 'Atlético-MG');
   api.setSelect('cdb', '');
   api.setSelect('vice', '');
-  api.setScores({ '355': [0, 30] }); // Bragantino x Vasco
+  api.setScores({ '366': [0, 30] }); // Atlético-MG x Vasco
   api.renderTable();
 
   assert.equal(api.getText('directCount'), 5);
@@ -566,10 +646,10 @@ test('entering a simulated score automatically refreshes the qualification proje
     ['Atlético-MG', 10, 1, 4, 5, -3, 7, 8, 11],
   ]);
   api.changeSelect('sula', 'Atlético-MG');
-  api.selectRound('36');
+  api.selectRound('37');
   assert.equal(api.getQualification().pos.Vasco, 6);
-  api.enterScore('355', 0, 0);
-  api.enterScore('355', 1, 30);
+  api.enterScore('366', 0, 0);
+  api.enterScore('366', 1, 30);
   const qualification = api.getQualification();
   assert.equal(qualification.pos.Vasco, 1);
   assert.equal(api.getText('directCount'), qualification.direct);
@@ -579,15 +659,15 @@ test('entering a simulated score automatically refreshes the qualification proje
 test('a simulated draw adds one game and one point to each club', () => {
   const api = createStandingsContext();
   const before = api.getRows();
-  api.setScores({ '355': [0, 0] }); // Bragantino x Vasco
+  api.setScores({ '366': [0, 0] }); // Atlético-MG x Vasco
   const rows = api.getRows();
-  const bragantino = rowByName(rows, 'Bragantino');
+  const atletico = rowByName(rows, 'Atlético-MG');
   const vasco = rowByName(rows, 'Vasco');
-  assert.equal(bragantino.j, rowByName(before, 'Bragantino').j + 1);
+  assert.equal(atletico.j, rowByName(before, 'Atlético-MG').j + 1);
   assert.equal(vasco.j, rowByName(before, 'Vasco').j + 1);
-  assert.equal(bragantino.e, rowByName(before, 'Bragantino').e + 1);
+  assert.equal(atletico.e, rowByName(before, 'Atlético-MG').e + 1);
   assert.equal(vasco.e, rowByName(before, 'Vasco').e + 1);
-  assert.equal(bragantino.pts, rowByName(before, 'Bragantino').pts + 1);
+  assert.equal(atletico.pts, rowByName(before, 'Atlético-MG').pts + 1);
   assert.equal(vasco.pts, rowByName(before, 'Vasco').pts + 1);
 });
 
@@ -595,10 +675,10 @@ test('incomplete, fractional, negative, and above-limit scores are ignored', () 
   const api = createStandingsContext();
   const before = api.getRows().map(({ name, j, v, e, d, pts, gp, gc, sg }) => ({ name, j, v, e, d, pts, gp, gc, sg }));
   api.setScores({
-    '355': [2, ''],
-    '356': [1.5, 0],
-    '357': [-1, 0],
-    '358': [31, 0],
+    '361': [2, ''],
+    '362': [1.5, 0],
+    '364': [-1, 0],
+    '365': [31, 0],
   });
   const after = api.getRows().map(({ name, j, v, e, d, pts, gp, gc, sg }) => ({ name, j, v, e, d, pts, gp, gc, sg }));
   assert.deepEqual(after, before);
@@ -641,9 +721,9 @@ test('CBF schedule has 380 unique references and ten games in each round', () =>
   assert.ok(fixtures.every((fixture) => fixture.home !== fixture.away));
   const roundCounts = Array.from({ length: 38 }, (_, index) => fixtures.filter((fixture) => fixture.round === index + 1).length);
   assert.deepEqual(roundCounts, Array(38).fill(10));
-  assert.equal(fixtures.filter((fixture) => fixture.officialResult).length, 351);
+  assert.equal(fixtures.filter((fixture) => fixture.officialResult).length, 362);
   assert.deepEqual(Array.from(fixtures.filter((fixture) => !fixture.officialResult), (fixture) => fixture.id),
-    Array.from({ length: 30 }, (_, index) => String(index + 351)).filter(id => id !== '354'));
+    Array.from({ length: 20 }, (_, index) => String(index + 361)).filter(id => !['363', '370'].includes(id)));
 });
 
 test('fixture cards use all local club crests and expose initials when an image fails', () => {
@@ -679,7 +759,7 @@ test('AUDIT: every valid cup-selector combination preserves league data and proj
   const api = createStandingsContext();
   const baseline = api.getRows().map(({ name, j, v, e, d, pts, gp, gc, sg }) => ({ name, j, v, e, d, pts, gp, gc, sg }));
   const groups = ['Estudiantes', 'Palmeiras'];
-  const sula = ['Atlético-MG', 'Boca Juniors'];
+  const sula = ['Boca Juniors'];
   const copa = ['Grêmio', 'Palmeiras'];
   let combinations = 0;
 
@@ -709,7 +789,7 @@ test('AUDIT: every valid cup-selector combination preserves league data and proj
       assert.equal(Number(api.getText('directCount')), qualification.direct);
       assert.equal(Number(api.getText('preCount')), qualification.pre);
       const expectedLastPlace = qualification.leagueQualified.length
-        ? `${Math.max(...[...Object.keys(qualification.groups), ...Object.keys(qualification.preliminary)].filter(name => qualification.pos[name]).map(name => qualification.pos[name]))}º`
+        ? `${Math.max(...qualification.leagueQualified.filter(name => qualification.pos[name]).map(name => qualification.pos[name]))}º`
         : '-';
       assert.equal(api.getText('lastPlace'), expectedLastPlace);
       const explanation = api.getInnerHtml('explain');
@@ -719,7 +799,7 @@ test('AUDIT: every valid cup-selector combination preserves league data and proj
     }
   }
 
-  assert.equal(combinations, 63);
+  assert.equal(combinations, 42);
 });
 
 test('AUDIT: every base standings row satisfies the points, matches, and goal equations', () => {
@@ -751,7 +831,7 @@ test('AUDIT: a foreign Libertadores winner is counted separately and does not en
   api.changeSelect('lib', 'Estudiantes');
   const qualification = api.getQualification();
   assert.equal(qualification.externalGroups.Estudiantes, 'Campeão da Libertadores');
-  assert.equal(qualification.direct, Object.keys(qualification.groups).length + 1);
+  assert.equal(qualification.direct, Object.keys(qualification.groups).length + Object.keys(qualification.externalGroups).length);
   assert.deepEqual(api.getRows().map(row => row.name), namesBefore);
   assert.match(qualification.notes.join(' '), /Estudiantes não disputa o Brasileirão 2026/);
 });
@@ -776,7 +856,7 @@ test('AUDIT: Copa do Brasil overlaps follow the confirmed REC destinations for t
   let q = api.getQualification(rows);
   assert.deepEqual(Object.keys(q.groups), rows.slice(0, 5).map(row => row.name));
   assert.deepEqual(Object.keys(q.preliminary), rows.slice(5, 7).map(row => row.name));
-  assert.equal(q.direct, 5);
+  assert.equal(q.direct, 6);
   assert.equal(q.pre, 2);
 
   // Champion occupies a league group place; Copa's direct place goes to the
@@ -787,7 +867,7 @@ test('AUDIT: Copa do Brasil overlaps follow the confirmed REC destinations for t
   q = api.getQualification(rows);
   assert.ok(q.groups['Atlético-MG']?.includes('Copa do Brasil: vaga direta redirecionada'));
   assert.deepEqual(Object.keys(q.preliminary).sort((a, b) => q.pos[a] - q.pos[b]), [rows[4].name, rows[6].name]);
-  assert.equal(q.direct, 5);
+  assert.equal(q.direct, 6);
   assert.equal(q.pre, 2);
 
   // Champion placed fifth moves from preliminary to groups; the fifth-place
@@ -798,7 +878,7 @@ test('AUDIT: Copa do Brasil overlaps follow the confirmed REC destinations for t
   q = api.getQualification(rows);
   assert.ok(q.groups['Atlético-MG']?.includes('Copa do Brasil: fase de grupos'));
   assert.deepEqual(Object.keys(q.preliminary), rows.slice(5, 7).map(row => row.name));
-  assert.equal(q.direct, 5);
+  assert.equal(q.direct, 6);
   assert.equal(q.pre, 2);
   assert.match(q.notes.join(' '), /vaga preliminar da Copa do Brasil é repassada ao clube mais bem colocado no Brasileirão/);
 });
@@ -836,7 +916,7 @@ test('AUDIT: relegation status uses the projected table after a simulated score'
     const wins = 19 - index;
     return [name, 38, wins, 0, 38 - wins, 0, 3 * wins, 100 - index, 40];
   }));
-  api.setScores({ '355': [30, 0] }); // partida simulável com o Vasco; mantém a equipe na última posição
+  api.setScores({ '366': [30, 0] }); // partida simulável com o Vasco; mantém a equipe na última posição
   api.changeSelect('sula', 'Atlético-MG');
   const qualification = api.getQualification();
   assert.equal(qualification.pos.Vasco, 20);
@@ -871,9 +951,7 @@ test('AUDIT: relegated Libertadores titleholders expose provisional exclusion, r
     const qualification = api.getQualification();
     const standings = api.getStandingsHtml();
     const renderedExplanation = api.getInnerHtml('explain');
-    const brazilianLibertadoresClubs = [...Object.keys(qualification.groups), ...Object.keys(qualification.preliminary)]
-      .filter(name => qualification.pos[name]);
-    const expectedLastPlace = `${Math.max(...brazilianLibertadoresClubs.map(name => qualification.pos[name]))}º`;
+    const expectedLastPlace = `${Math.max(...qualification.leagueQualified.filter(name => qualification.pos[name]).map(name => qualification.pos[name]))}º`;
 
     assert.equal(qualification.pos[scenario.relegated], 20, `${scenario.selector} titleholder is projected 20th`);
     assert.equal(qualification.status[scenario.relegated].phase, 'relegation');
@@ -891,13 +969,13 @@ test('AUDIT: relegated Libertadores titleholders expose provisional exclusion, r
 
     if (scenario.selector === 'cdb') {
       assert.ok(qualification.groups[scenario.runnerUp], 'the selected vice is already in the league groups');
-      assert.equal(qualification.direct, 5);
+      assert.equal(qualification.direct, 6);
       assert.equal(qualification.pre, 2);
       assert.equal(expectedLastPlace, '7º', 'the indicator includes the last league place used after excluding the relegated titleholder');
     }
     if (scenario.selector === 'vice') {
       assert.ok(qualification.groups[scenario.champion], 'the selected champion remains qualified through the league');
-      assert.equal(qualification.direct, 5);
+      assert.equal(qualification.direct, 6);
       assert.equal(qualification.pre, 2);
       assert.equal(expectedLastPlace, '7º', 'the indicator includes the last league place used after excluding the relegated titleholder');
     }
