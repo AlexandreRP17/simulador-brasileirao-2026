@@ -238,7 +238,12 @@ function getQualification(rows) {
       }
       notes.push('Gr\u00eamio e Palmeiras j\u00e1 est\u00e3o na final da Copa do Brasil. Se Gr\u00eamio permanecer fora das quatro \u00faltimas posi\u00e7\u00f5es, ter\u00e1 vaga na fase de grupos em qualquer resultado da final: como campe\u00e3o, pela vaga do t\u00edtulo; como vice, pela transfer\u00eancia da vaga direta prevista no REC da S\u00e9rie A. Como Palmeiras ocupa uma vaga de grupos no Brasileir\u00e3o, a vaga preliminar da Copa \u00e9 redistribu\u00edda ao clube mais bem colocado que ainda n\u00e3o esteja classificado.');
     } else {
-      notes.push('Gr\u00eamio est\u00e1 entre os quatro \u00faltimos na classifica\u00e7\u00e3o projetada. O simulador n\u00e3o lhe atribui provisoriamente a vaga da Copa do Brasil; o destino oficial da vaga para um finalista rebaixado depende de confirma\u00e7\u00e3o regulamentar para 2027.');
+      // The known finalist's relegation does not erase the Copa preliminary
+      // berth: CBF Copa do Brasil 2026 REC, Art. 4, §§ 7 and 9, redirects it
+      // to the highest league club not already qualified.
+      extraPre++;
+      guaranteedCopaPre=true;
+      notes.push('Gr\u00eamio est\u00e1 entre os quatro \u00faltimos na classifica\u00e7\u00e3o projetada e n\u00e3o poder\u00e1 disputar a Libertadores se n\u00e3o estiver na S\u00e9rie A de 2027. Como Gr\u00eamio e Palmeiras j\u00e1 est\u00e3o na final da Copa do Brasil, a vaga preliminar vinculada ao vice \u00e9 redistribu\u00edda ao clube mais bem colocado do Brasileir\u00e3o ainda n\u00e3o classificado.');
     }
   }
   {

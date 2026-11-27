@@ -192,6 +192,28 @@ test('Copa do Brasil finalists guarantee Grêmio in groups and pass an extra pre
   }
 });
 
+test('relegated Grêmio finalist returns the Copa preliminary vacancy to 6th even with cup selectors empty', () => {
+  const api = createStandingsContext();
+  const names = api.initialTeams.map(team => team[0]);
+  const order = [...names.filter(name => name !== 'Grêmio'), 'Grêmio'];
+  api.setTeams(order.map((name, index) => {
+    const wins = 19 - index;
+    return [name, 38, wins, 0, 38 - wins, 0, wins * 3, 100 - index, 40];
+  }));
+
+  const qualification = api.getQualification();
+  assert.equal(api.getSelect('cdb'), '');
+  assert.equal(api.getSelect('vice'), '');
+  assert.equal(qualification.pos['Atlético-MG'], 6);
+  assert.equal(qualification.status['Atlético-MG'].phase, 'pre');
+  assert.equal(qualification.preliminary['Atlético-MG']?.includes('Brasileirao: fase preliminar'), true);
+  assert.equal(qualification.status['Grêmio'].phase, 'relegation');
+  assert.equal(qualification.pos.Bahia, 7);
+  assert.equal(qualification.status.Bahia.phase, 'sula');
+  assert.match(qualification.notes.join(' '), /vaga preliminar vinculada ao vice é redistribuída/);
+  assert.equal(api.getText('lastPlace'), '6º');
+});
+
 test('selecting, changing, and clearing a Libertadores champion updates the projection', () => {
   const api = createStandingsContext();
   const first = api.getRows()[0].name;
